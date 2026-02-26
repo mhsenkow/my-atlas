@@ -1,0 +1,90 @@
+:root{--bg:#0e0f12;--fg:#eaeaf0;--muted:#9aa0a6;--accent:#7bc6ff;--card:#151720;--border:#232634;--content-font:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;--content-size:16px}
+:root.light{--bg:#fafbfc;--fg:#191b1f;--muted:#56606b;--accent:#0066cc;--card:#ffffff;--border:#e6e8eb}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--content-size)/1.6 var(--content-font)}
+.app-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border);z-index:10}
+.left-controls{display:flex;align-items:center;gap:8px}
+.brand{font-weight:700;letter-spacing:.3px}
+.tabs{display:flex;gap:8px;align-items:center}
+button,select{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:6px 10px;border-radius:8px;cursor:pointer}
+.tab.active{background:var(--border)}
+/* speak button active state */
+#speakToggle.active{background:var(--accent);color:#081019;border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 44px)}
+.layout.collapsed{grid-template-columns:48px 1fr}
+.toc{height:calc(100vh - 44px);overflow:auto;border-right:1px solid var(--border);background:var(--card);padding:10px;position:sticky;top:44px;transition:width .2s ease}
+.layout.collapsed .toc{width:48px;padding:6px}
+.toc h3{margin:8px 8px 4px;font-size:.9rem;color:var(--muted)}
+.layout.collapsed .toc h3{display:none}
+.toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{background:var(--border)}
+#content{position:relative;height:calc(100vh - 44px);overflow:auto}
+#doc{padding:24px 28px;max-width:900px;margin:0 auto}
+#doc h1,#doc h2,#doc h3{line-height:1.25}
+#doc pre, #doc code{background:var(--border);padding:2px 4px;border-radius:4px}
+#progress{position:sticky;bottom:0;height:4px;background:transparent}
+#progressBar{display:block;height:4px;width:0;background:var(--accent)}
+.app-footer{padding:8px 12px;border-top:1px solid var(--border);color:var(--muted);background:var(--card)}
+#doc .epigraph{font-style:italic;color:var(--muted);margin:0 0 16px 0;padding-left:12px;border-left:3px solid var(--border)}
+#doc .epigraph .tag{display:block;font-weight:600;letter-spacing:.2px;color:var(--fg);font-style:normal;margin-bottom:4px}
+#doc .epigraph small{display:block;color:var(--muted)}
+@media (max-width: 900px){
+  .layout{grid-template-columns:1fr}
+  .layout.collapsed{grid-template-columns:1fr}
+  .toc{position:fixed;left:0;top:44px;bottom:0;width:80vw;max-width:320px;padding:10px;border-right:1px solid var(--border);background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.4);overflow:auto;z-index:50}
+  .layout.collapsed .toc{display:none}
+}
+
+/* planet bubble and tooltip */
+.planet-bubble{display:inline-block;padding:0 6px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 1px rgba(0,0,0,.3);position:relative;cursor:help}
+.light .planet-bubble{border-color:rgba(0,0,0,.12);background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(0,0,0,.12)}
+.planet-bubble:hover{border-color:var(--accent)}
+.planet-tooltip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);min-width:220px;max-width:360px;background:var(--card);color:var(--fg);border:1px solid var(--border);padding:8px 10px;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:20}
+.planet-bubble.show-tooltip .planet-tooltip{opacity:1;pointer-events:auto}
+.planet-tooltip h1,.planet-tooltip h2,.planet-tooltip h3{margin:0 0 4px 0;font-size:.95em}
+.planet-tooltip p{margin:0;font-size:.9em;line-height:1.4}
+
+/* notes: highlight, bubble, tooltip/editor */
+.note-highlight{background:linear-gradient(0deg,rgba(123,198,255,.18),rgba(123,198,255,.08));border-radius:6px;padding:0 2px;position:relative}
+.light .note-highlight{background:linear-gradient(0deg,rgba(0,102,204,.18),rgba(0,102,204,.06))}
+.note-bubble{display:inline-block;position:absolute;top:-10px;right:-10px;width:18px;height:18px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 1px rgba(0,0,0,.35);cursor:pointer}
+.light .note-bubble{border-color:rgba(0,0,0,.12);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.5))}
+.note-bubble:hover{border-color:var(--accent)}
+.note-tooltip{position:absolute;left:0;top:calc(100% + 8px);min-width:260px;max-width:420px;background:var(--card);color:var(--fg);border:1px solid var(--border);padding:10px 10px;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:25}
+.note-highlight.show-tooltip .note-tooltip{opacity:1;pointer-events:auto}
+.note-tooltip h3{margin:0 0 6px 0;font-size:.95em}
+.note-tooltip p{margin:0 0 6px 0;font-size:.9em}
+.note-tooltip textarea{width:100%;min-height:80px;resize:vertical;border:1px solid var(--border);background:transparent;color:var(--fg);border-radius:8px;padding:8px;font:inherit}
+.note-tooltip .note-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.note-tooltip .note-actions button{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:6px 10px;border-radius:8px;cursor:pointer}
+.note-tooltip .note-actions .danger{border-color:#b33;color:#f55}
+
+/* margin note rail */
+.note-rail{position:absolute;top:0;right:0;width:28px;height:100%;border-left:1px dashed var(--border);background:linear-gradient(180deg,transparent,transparent);z-index:5}
+.note-dot{position:absolute;left:50%;transform:translate(-50%,-50%);width:14px;height:14px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 2px rgba(0,0,0,.35);cursor:pointer}
+.light .note-dot{border-color:rgba(0,0,0,.12);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6))}
+.note-dot:hover{border-color:var(--accent)}
+.note-popup{position:absolute;right:36px;min-width:260px;max-width:420px;background:var(--card);color:var(--fg);border:1px solid var(--border);padding:10px;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.4);z-index:30}
+.note-popup h3{margin:0 0 6px 0;font-size:.95em}
+.note-popup p{margin:0 0 6px 0;font-size:.9em}
+.note-popup textarea{width:100%;min-height:80px;resize:vertical;border:1px solid var(--border);background:transparent;color:var(--fg);border-radius:8px;padding:8px;font:inherit}
+.note-popup .note-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.note-popup .note-actions button{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:6px 10px;border-radius:8px;cursor:pointer}
+.note-popup .note-actions .danger{border-color:#b33;color:#f55}
+
+/* PDF download button (same as nav buttons) */
+#pdfDownload{display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--fg);text-decoration:none;font:inherit;cursor:pointer}
+#pdfDownload:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Print: hide UI, show only article for PDF export */
+@media print{
+  .app-header,.toc,.app-footer,#progress,.note-rail,.note-dot,.note-popup,.note-bubble,.planet-tooltip{display:none!important}
+  .layout{display:block!important}
+  body{background:#fff;color:#111}
+  #content{height:auto;overflow:visible}
+  #doc{max-width:100%;padding:0;font-size:11pt;line-height:1.5}
+  #doc .planet-bubble{background:transparent;border:none;padding:0}
+  #doc .note-highlight{background:transparent}
+  #doc .note-bubble{display:none!important}
+}

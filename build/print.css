@@ -1,0 +1,58 @@
+@page {
+  size: 6in 9in;
+  margin: 0.75in;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+  color: #111;
+  hyphens: auto;
+}
+
+h1, h2, h3 {
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 2rem 0 1rem;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+blockquote {
+  font-style: italic;
+  color: #444;
+}
+
+.epigraph .tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.8rem;
+  border: 1px solid #999;
+  border-radius: 3px;
+  color: #666;
+}
+
+/* Ensure div.epigraph doesn't break awkwardly */
+.epigraph {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* First page (book title) center styling for HTML engines */
+body > h1:first-of-type {
+  text-align: center;
+  margin-top: 40vh;
+  font-size: 2rem;
+}
+
+/* Simple typography touches */
+p {
+  widows: 2;
+  orphans: 2;
+}
+
